@@ -191,31 +191,54 @@ async function makeQR(force = true) {
   qrCanvas = null; qrValue = value; result.textContent = 'Creating QR code…';
   try {
     if (typeof QRCode === 'undefined') throw new Error('QR library did not load.');
-    result.innerHTML = '';
     const holder = document.createElement('div');
-    holder.style.cssText = 'background:white;padding:12px;display:inline-block;border-radius:8px';
-    result.appendChild(holder);
-    new QRCode(holder, {text:value,width:260,height:260,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
-    await new Promise(r => setTimeout(r, 150));
-    qrCanvas = holder.querySelector('canvas');
-    if (!qrCanvas) {
+    holder.style.cssText = 'position:fixed;left:-9999px;top:0;background:#ffffff';
+    document.body.appendChild(holder);
+    const size = 260, pad = 32;
+    new QRCode(holder, {
+      text: value,
+      width: size,
+      height: size,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+    await new Promise(r => setTimeout(r, 220));
+    let src = holder.querySelector('canvas');
+    if (!src) {
       const img = holder.querySelector('img');
-      if (!img) throw new Error('QR image could not be created.');
-      const c = document.createElement('canvas'); c.width = 260; c.height = 260;
+      if (!img) { holder.remove(); throw new Error('QR image could not be created.'); }
       await new Promise((res, rej) => { img.onload = res; img.onerror = rej; if (img.complete) res(); });
-      c.getContext('2d').drawImage(img, 0, 0, 260, 260); qrCanvas = c;
+      src = img;
     }
+    const out = document.createElement('canvas');
+    out.width = size + pad * 2;
+    out.height = size + pad * 2;
+    const ctx = out.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(src, pad, pad, size, size);
+    holder.remove();
+    qrCanvas = out;
+    result.innerHTML = '';
+    const preview = document.createElement('img');
+    preview.src = out.toDataURL('image/png');
+    preview.alt = 'QR code preview';
+    preview.style.cssText = 'background:#ffffff;padding:8px;border-radius:8px;max-width:260px;height:auto;display:block';
+    result.appendChild(preview);
   } catch (err) { result.textContent = 'QR बनाउन सकिएन: ' + err.message; }
 }
 async function downloadQR(ext) {
   await makeQR(false); if (!qrCanvas) return;
   const type = ext === 'png' ? 'image/png' : 'image/jpeg';
+  const quality = ext === 'png' ? undefined : 0.96;
   qrCanvas.toBlob(blob => {
     if (!blob) { alert('Download तयार भएन।'); return; }
     const url = URL.createObjectURL(blob), a = document.createElement('a');
     a.href = url; a.download = 'smart-tools-qr.' + ext; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
-  }, type, 0.92);
+  }, type, quality);
 }
 function compressImage() {
   const file = $('imgFile').files[0], result = $('imgResult');
