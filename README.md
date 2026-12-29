@@ -1,15 +1,10 @@
-# Smart Tools — SEO & AdSense Starter Bundle
+# Smart Tools — Updated Bundle
 
-Upload the files inside this bundle to your `Smart-Tool` GitHub repository root:
+Upload the files inside this ZIP to your `Smart-Tool` GitHub repository root:
 
-- `index.html` — Updated tools hub with Open Graph tags, canonical URL, JSON-LD schema, FAQ guide, and AdSense placeholder.
-- `about.html` — About page.
-- `privacy-policy.html` — Privacy & cookies/AdSense disclosure page.
-- `contact.html` — Contact page (replace `contact@example.com` before publishing).
+- `index.html` — Updated meta description and QR quiet zone padding (18px).
+- `about.html` — Added SEO meta description.
+- `privacy-policy.html` — Added SEO meta description.
+- `contact.html` — Updated email to `nkbdangali45@gmail.com` and added SEO meta description.
 - `robots.txt` — Search crawler rules.
-- `sitemap.xml` — XML sitemap (update URLs if you switch to a custom domain).
-
-## AdSense & Search Console Checklist
-1. Replace `smarttoolnp.github.io/Smart-Tool/` if you connect a custom domain.
-2. Submit `sitemap.xml` in Google Search Console.
-3. After AdSense approval, uncomment the AdSense script in `index.html` and replace `ca-pub-XXXXXXXXXXXXXXXX`.
+- `sitemap.xml` — XML sitemap.
