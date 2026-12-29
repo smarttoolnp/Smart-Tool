@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Smart Tools — free online tools for everyday tasks, SEO & AdSense ready.">
+<title>Smart Tools — Free Online Tools</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--brand:#5b5ce2;--line:#e5eaf2;--soft:#eef0ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#22245c,#5b5ce2);color:white;padding:28px 18px 48px}
+nav,.wrap{max-width:1000px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:22px;font-weight:800;letter-spacing:.2px}.lang,button{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer;min-height:44px}
+.lang{background:#ffffff20;color:white;border:1px solid #ffffff55}
+.hero{max-width:1000px;margin:30px auto 0}.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.hero p{margin:0;color:#e2e7ff}
+.wrap{padding:0 16px 50px}.search{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:13px;font-size:16px;margin:-25px 0 18px;position:relative;box-shadow:0 8px 24px #22245c22;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 16px #1d2a4410;display:flex;flex-direction:column;align-items:flex-start}
+.card p{flex:1;color:var(--muted);font-size:14px;margin:0 0 14px}
+.card h3{margin:8px 0 5px}
+.grid .card:focus-within,.grid .card:hover{border-color:var(--brand)}
+.emoji{font-size:27px;background:var(--soft);width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
+button.primary{background:var(--brand);color:white}button.secondary{background:var(--soft);color:#3435a8}
+.panel{display:none;margin-top:20px}.panel.active{display:block;border-top:4px solid var(--brand);scroll-margin-top:12px}.panel h2{margin-top:0}
+.panel.card:not(.active){display:none}
+textarea,input[type=text],select,input[type=number],input[type=date]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:7px 0 12px;background:#fff}
+input[type=file]{margin:10px 0}.result{padding:12px;background:#f7f8fc;border-radius:10px;overflow-wrap:anywhere;margin-top:10px;white-space:pre-line}
+.guide{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.guide h2{margin-top:0}.guide details{border-top:1px solid var(--line);padding:10px 0}.guide details:first-of-type{border-top:0}
+.ad-slot{margin:18px 0;padding:14px;border:1px dashed #cbd5e1;border-radius:12px;background:#f8fafc;color:#475569;font-size:13px;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
+small{color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.grid .card{padding:12px}.grid .card h3{font-size:15px}.grid .card button{width:100%}}
+#back{display:none;margin-top:16px}body.tool #back{display:inline-block}body.tool #cards,body.tool .search,body.tool .hero,body.tool .guide{display:none}body.tool header{padding-bottom:28px}
+</style>
+<link rel="canonical" href="https://smarttoolnp.github.io/Smart-Tool/">
+<meta property="og:title" content="Smart Tools — Free Online Tools">
+<meta property="og:description" content="Free online EMI, VAT, Ropani/Land, Gold, QR, Image Compressor, and text tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smarttoolnp.github.io/Smart-Tool/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Smart Tools","url":"https://smarttoolnp.github.io/Smart-Tool/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["en","ne"]}
+</script>
+<!-- Replace ca-pub-XXXXXXXXXXXXXXXX with your approved Google AdSense Publisher ID -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+<body>
+<header>
+<nav><div class="logo">✦ Smart Tools</div><button class="lang" id="langBtn" type="button">नेपाली</button></nav>
+<div class="hero"><h1 id="headline">Simple tools. Smarter everyday.</h1><p id="subhead">Free online tools to make your daily tasks easier.</p></div>
+</header>
+<main class="wrap">
+<input class="search" id="search" placeholder="Search tools / टुल खोज्नुहोस्…">
+<button class="secondary" id="back" type="button" onclick="location.hash='';showPage('')">← All tools</button>
+<div class="grid" id="cards">
+<div class="card" data-key="emi emi calculator किस्ता (EMI) क्याल्कुलेटर"><div class="emoji">🏦</div><h3>EMI Calculator</h3><p>Monthly loan payment and interest.</p><button class="primary" type="button" onclick="openTool('emi')">Open tool</button></div>
+<div class="card" data-key="vat vat calculator (13%) VAT क्याल्कुलेटर (१३%)"><div class="emoji">🧾</div><h3>VAT Calculator (13%)</h3><p>Add or remove Nepal VAT.</p><button class="primary" type="button" onclick="openTool('vat')">Open tool</button></div>
+<div class="card" data-key="land land area converter जग्गा नाप रूपान्तरण"><div class="emoji">🗺️</div><h3>Land Area Converter</h3><p>Ropani, aana, bigha, kattha and more.</p><button class="primary" type="button" onclick="openTool('land')">Open tool</button></div>
+<div class="card" data-key="gold gold tola converter सुन तोला रूपान्तरण"><div class="emoji">🪙</div><h3>Gold Tola Converter</h3><p>Tola, gram and lal.</p><button class="primary" type="button" onclick="openTool('gold')">Open tool</button></div>
+<div class="card" data-key="unit unit converter एकाइ रूपान्तरण"><div class="emoji">📏</div><h3>Unit Converter</h3><p>Length and weight.</p><button class="primary" type="button" onclick="openTool('unit')">Open tool</button></div>
+<div class="card" data-key="qr code"><div class="emoji">▦</div><h3>QR Code Generator</h3><p>Make a QR code from a link or text.</p><button class="primary" type="button" onclick="openTool('qr')">Open tool</button></div>
+<div class="card" data-key="image compressor photo"><div class="emoji">🖼️</div><h3>Image Compressor</h3><p>Reduce image file size in your browser.</p><button class="primary" type="button" onclick="openTool('image')">Open tool</button></div>
+<div class="card" data-key="word counter text"><div class="emoji">📝</div><h3>Word Counter</h3><p>Count words and characters.</p><button class="primary" type="button" onclick="openTool('words')">Open tool</button></div>
+<div class="card" data-key="json formatter developer"><div class="emoji">{ }</div><h3>JSON Formatter</h3><p>Format and validate JSON text.</p><button class="primary" type="button" onclick="openTool('json')">Open tool</button></div>
+<div class="card" data-key="password generator"><div class="emoji">🔐</div><h3>Password Generator</h3><p>Create a strong random password.</p><button class="primary" type="button" onclick="openTool('password')">Open tool</button></div>
+<div class="card" data-key="case converter text"><div class="emoji">🔠</div><h3>Case Converter</h3><p>Convert text to upper or lower case.</p><button class="primary" type="button" onclick="openTool('case')">Open tool</button></div>
+<div class="card" data-key="url encoder decoder"><div class="emoji">🔗</div><h3>URL Encoder / Decoder</h3><p>Encode or decode URL text.</p><button class="primary" type="button" onclick="openTool('url')">Open tool</button></div>
+<div class="card" data-key="base64 encoder decoder"><div class="emoji">🧩</div><h3>Base64 Encoder / Decoder</h3><p>Convert text to and from Base64.</p><button class="primary" type="button" onclick="openTool('base64')">Open tool</button></div>
+<div class="card" data-key="percentage calculator"><div class="emoji">％</div><h3>Percentage Calculator</h3><p>Calculate a percentage of a number.</p><button class="primary" type="button" onclick="openTool('percent')">Open tool</button></div>
+<div class="card" data-key="age calculator date"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Calculate age from date of birth.</p><button class="primary" type="button" onclick="openTool('age')">Open tool</button></div>
+<div class="card" data-key="tip calculator bill"><div class="emoji">🧾</div><h3>Tip Calculator</h3><p>Calculate tip and split a bill.</p><button class="primary" type="button" onclick="openTool('tip')">Open tool</button></div>
+<div class="card" data-key="color picker hex"><div class="emoji">🎨</div><h3>Color Picker</h3><p>Choose a color and copy its HEX code.</p><button class="primary" type="button" onclick="openTool('color')">Open tool</button></div>
+<div class="card" data-key="ai writer text writing"><div class="emoji">✍️</div><h3>AI Text Writer</h3><p>Prepare a writing prompt for an AI assistant.</p><button class="primary" type="button" onclick="openTool('aiwriter')">Open tool</button></div>
+<div class="card" data-key="ai translator translate language"><div class="emoji">🌍</div><h3>AI Translator</h3><p>Translate text between common languages.</p><button class="primary" type="button" onclick="openTool('aitranslate')">Open tool</button></div>
+<div class="card" data-key="ai image generator image"><div class="emoji">🎨</div><h3>AI Image Generator</h3><p>Open an external AI image creation service.</p><button class="secondary" type="button" onclick="openTool('aiimage')">Open tool</button></div>
+</div>
+
+<section class="panel card" id="emi"><h2>EMI Calculator</h2><label for="emiP">Loan amount</label><input id="emiP" type="number" inputmode="decimal" min="0"><label for="emiI">Interest per year (%)</label><input id="emiI" type="number" inputmode="decimal" min="0"><label for="emiM">Months</label><input id="emiM" type="number" inputmode="decimal" min="0"><div class="result" id="emiR"></div></section>
+<section class="panel card" id="vat"><h2>VAT Calculator (13%)</h2><label for="vatA">Amount</label><input id="vatA" type="number" inputmode="decimal" min="0"><div class="result" id="vatR"></div></section>
+<section class="panel card" id="land"><h2>Land Area Converter</h2><label for="landV">Value</label><input id="landV" type="number" inputmode="decimal" min="0"><label for="landF">From</label><select id="landF"><option value="508.73704704">Ropani</option><option value="31.79606544">Aana</option><option value="7.94901636">Paisa</option><option value="1.98725409">Daam</option><option value="6772.631616">Bigha</option><option value="338.6315808">Kattha</option><option value="16.93157904">Dhur</option><option value="0.09290304">Square feet</option><option value="1">Square metre</option></select><div class="result" id="landR"></div></section>
+<section class="panel card" id="gold"><h2>Gold Tola Converter</h2><label for="goldV">Value</label><input id="goldV" type="number" inputmode="decimal" min="0"><label for="goldF">From</label><select id="goldF"><option value="11.6638">Tola</option><option value="1">Gram</option><option value="0.116638">Lal</option></select><div class="result" id="goldR"></div></section>
+<section class="panel card" id="unit"><h2>Unit Converter</h2><label for="lenV">Value</label><input id="lenV" type="number" inputmode="decimal" min="0"><label for="lenF">From</label><select id="lenF"><option value="1">Metre</option><option value="1000">Kilometre</option><option value="0.01">Centimetre</option><option value="0.3048">Foot</option><option value="0.0254">Inch</option><option value="1609.344">Mile</option></select><div class="result" id="lenR"></div><label for="wtV">Value</label><input id="wtV" type="number" inputmode="decimal" min="0"><label for="wtF">From</label><select id="wtF"><option value="1">Kilogram</option><option value="0.001">Gram</option><option value="0.453592">Pound</option></select><div class="result" id="wtR"></div></section>
+<section class="panel card" id="aiwriter"><h2>AI Text Writer</h2><p>Write what you want to create. This tool prepares a prompt you can copy into an AI assistant.</p><textarea id="writerTask" rows="4" placeholder="Example: Write a short business introduction in Nepali…"></textarea><div class="row"><button class="primary" type="button" onclick="prepareWriterPrompt()">Prepare prompt</button><button class="secondary" type="button" onclick="copyResult('writerResult',this)">Copy prompt</button></div><div class="result" id="writerResult">Your prompt will appear here.</div><p><small>Note: This page prepares prompts; it does not generate AI text itself without an AI API.</small></p></section>
+<section class="panel card" id="aitranslate"><h2>AI Translator</h2><p>Enter text and choose the target language. Uses a public translation service; availability may vary.</p><textarea id="translateText" rows="4" placeholder="Enter text to translate…"></textarea><label for="translateLang">Translate to</label><select id="translateLang"><option value="ne">Nepali</option><option value="en">English</option><option value="hi">Hindi</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh">Chinese</option><option value="fr">French</option><option value="es">Spanish</option><option value="ar">Arabic</option></select><button class="primary" type="button" onclick="translateTextNow()">Translate</button><div class="result" id="translateResult">Translation will appear here.</div></section>
+<section class="panel card" id="aiimage"><h2>AI Image Generator</h2><p>Create images using an external AI service. Availability and free limits depend on that provider.</p><p><a href="https://www.bing.com/images/create" target="_blank" rel="noopener">Open Microsoft Image Creator</a></p></section>
+<section class="panel card" id="qr"><h2>QR Code Generator</h2><label for="qrText">Enter text or website URL / Text वा URL लेख्नुहोस्</label><input id="qrText" type="text" placeholder="https://example.com"><div class="row"><button class="primary" type="button" onclick="makeQR()">Generate QR</button><button class="primary" type="button" onclick="downloadQR('png')">Download QR (PNG)</button><button class="secondary" type="button" onclick="downloadQR('jpg')">Download QR (JPG)</button></div><div id="qrResult" class="result">Your QR code will appear here.</div></section>
+<section class="panel card" id="image"><h2>Image Compressor</h2><p>Select an image. Compression happens on your device.</p><input id="imgFile" type="file" accept="image/*"><div class="row"><label>Quality <input id="quality" type="range" min=".2" max=".9" step=".1" value=".7"></label><button class="primary" type="button" onclick="compressImage()">Compress image</button></div><div id="imgResult" class="result">Choose an image to begin.</div></section>
+<section class="panel card" id="words"><h2>Word Counter</h2><textarea id="wordText" rows="6" placeholder="Type or paste your text here…"></textarea><div class="result" id="wordResult">Words: 0 · Characters: 0</div></section>
+<section class="panel card" id="json"><h2>JSON Formatter</h2><textarea id="jsonInput" rows="6" placeholder='{"hello":"world"}'></textarea><button class="primary" type="button" onclick="formatJSON()">Format JSON</button><div class="result" id="jsonResult">Formatted JSON will appear here.</div></section>
+<section class="panel card" id="password"><h2>Password Generator</h2><label for="pwLength">Password length</label><input id="pwLength" type="number" min="6" max="64" value="16"><div class="row"><button class="primary" type="button" onclick="makePassword()">Generate password</button><button class="secondary" type="button" onclick="copyResult('pwResult',this)">Copy</button></div><div class="result" id="pwResult">Your password will appear here.</div></section>
+<section class="panel card" id="case"><h2>Case Converter</h2><textarea id="caseInput" rows="4" placeholder="Type your text…"></textarea><div class="row"><button class="primary" type="button" onclick="caseConvert('upper')">UPPERCASE</button><button class="secondary" type="button" onclick="caseConvert('lower')">lowercase</button><button class="secondary" type="button" onclick="caseConvert('title')">Title Case</button></div><div class="result" id="caseResult"></div></section>
+<section class="panel card" id="url"><h2>URL Encoder / Decoder</h2><textarea id="urlInput" rows="4" placeholder="Paste text or encoded URL…"></textarea><div class="row"><button class="primary" type="button" onclick="urlConvert('encode')">Encode</button><button class="secondary" type="button" onclick="urlConvert('decode')">Decode</button></div><div class="result" id="urlResult"></div></section>
+<section class="panel card" id="base64"><h2>Base64 Encoder / Decoder</h2><textarea id="b64Input" rows="4" placeholder="Enter text or Base64…"></textarea><div class="row"><button class="primary" type="button" onclick="b64Convert('encode')">Encode</button><button class="secondary" type="button" onclick="b64Convert('decode')">Decode</button></div><div class="result" id="b64Result"></div></section>
+<section class="panel card" id="percent"><h2>Percentage Calculator</h2><label for="pct">Percentage (%)</label><input id="pct" type="number" placeholder="e.g. 15"><label for="pctNum">Number</label><input id="pctNum" type="number" placeholder="e.g. 200"><button class="primary" type="button" onclick="calcPercent()">Calculate</button><div class="result" id="pctResult"></div></section>
+<section class="panel card" id="age"><h2>Age Calculator</h2><label for="dob">Date of birth</label><input id="dob" type="date"><button class="primary" type="button" onclick="calcAge()">Calculate age</button><div class="result" id="ageResult"></div></section>
+<section class="panel card" id="tip"><h2>Tip Calculator</h2><label for="bill">Bill amount</label><input id="bill" type="number" min="0" placeholder="e.g. 1000"><label for="tipPct">Tip (%)</label><input id="tipPct" type="number" min="0" value="10"><label for="people">Number of people</label><input id="people" type="number" min="1" value="1"><button class="primary" type="button" onclick="calcTip()">Calculate</button><div class="result" id="tipResult"></div></section>
+<section class="panel card" id="color"><h2>Color Picker</h2><input id="colorInput" type="color" value="#5b5ce2" oninput="showColor()"><div class="row"><div class="result" id="colorResult" style="margin:0">#5b5ce2</div><button class="secondary" type="button" onclick="copyResult('colorResult',this)">Copy HEX</button></div></section>
+
+<section class="guide">
+<h2>Quick Guide &amp; FAQ / प्रयोग गाइड</h2>
+<details><summary><strong>How is EMI calculated?</strong></summary><p>EMI uses the standard reducing-balance formula based on loan principal, annual interest rate, and tenure in months.</p></details>
+<details><summary><strong>How does 13% VAT calculation work in Nepal?</strong></summary><p>To add VAT, multiply the base price by 0.13. To extract VAT from a VAT-inclusive price, divide by 1.13.</p></details>
+<details><summary><strong>Are my files and calculations uploaded to a server?</strong></summary><p>Calculators, QR generation, and image compression run locally in your browser. Only the optional translation tool sends text to an external service.</p></details>
+</section>
+<div class="ad-slot">AdSense Slot Placeholder — Enable after approval in head &amp; replace with ins tag.</div>
+</main>
+<footer>
+© <span id="year"></span> Smart Tools · Made for everyday use
+<div class="row" style="justify-content:center;margin-top:10px">
+<a href="about.html">About Us</a> ·
+<a href="privacy-policy.html">Privacy Policy</a> ·
+<a href="contact.html">Contact</a>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let nepali = false, qrCanvas = null, qrValue = '', compressedImageUrl = null;
+const i18n = {
+  en: {headline:'Simple tools. Smarter everyday.',subhead:'Free online tools to make your daily tasks easier.',search:'Search tools / टुल खोज्नुहोस्…',lang:'नेपाली'},
+  np: {headline:'सजिला टुलहरू, दैनिक काम अझ स्मार्ट।',subhead:'तपाईंका दैनिक काम सजिलो बनाउन निःशुल्क अनलाइन टुलहरू।',search:'टुल खोज्नुहोस्…',lang:'English'}
+};
+const npPairs = [
+  ['EMI Calculator','किस्ता (EMI) क्याल्कुलेटर'],['Monthly loan payment and interest.','ऋणको मासिक किस्ता र ब्याज।'],
+  ['VAT Calculator (13%)','VAT क्याल्कुलेटर (१३%)'],['Add or remove Nepal VAT.','VAT जोड्नुहोस् वा छुट्याउनुहोस्।'],
+  ['Land Area Converter','जग्गा नाप रूपान्तरण'],['Ropani, aana, bigha, kattha and more.','रोपनी, आना, बिघा, कठ्ठा आदि।'],
+  ['Gold Tola Converter','सुन तोला रूपान्तरण'],['Tola, gram and lal.','तोला, ग्राम र लाल।'],
+  ['Unit Converter','एकाइ रूपान्तरण'],['Length and weight.','लम्बाइ र तौल।'],
+  ['QR Code Generator','QR कोड जेनेरेटर'],['Make a QR code from a link or text.','लिङ्क वा पाठबाट QR कोड बनाउनुहोस्।'],
+  ['Image Compressor','फोटो कम्प्रेसर'],['Reduce image file size in your browser.','ब्राउजरमै फोटोको साइज घटाउनुहोस्।'],
+  ['Word Counter','शब्द गणक'],['Count words and characters.','शब्द र अक्षर गन्नुहोस्।'],
+  ['JSON Formatter','JSON फर्म्याटर'],['Format and validate JSON text.','JSON मिलाउनुहोस् र जाँच्नुहोस्।'],
+  ['Password Generator','पासवर्ड जेनेरेटर'],['Create a strong random password.','बलियो पासवर्ड बनाउनुहोस्।'],
+  ['Case Converter','अक्षर रूपान्तरण'],['Convert text to upper or lower case.','पाठलाई ठूलो वा सानो अक्षरमा बदल्नुहोस्।'],
+  ['URL Encoder / Decoder','URL इन्कोडर / डिकोडर'],['Encode or decode URL text.','URL इन्कोड वा डिकोड गर्नुहोस्।'],
+  ['Base64 Encoder / Decoder','Base64 इन्कोडर / डिकोडर'],['Convert text to and from Base64.','पाठलाई Base64 मा र फिर्ता बदल्नुहोस्।'],
+  ['Percentage Calculator','प्रतिशत क्याल्कुलेटर'],['Calculate a percentage of a number.','संख्याको प्रतिशत निकाल्नुहोस्।'],
+  ['Age Calculator','उमेर क्याल्कुलेटर'],['Calculate age from date of birth.','जन्म मितिबाट उमेर निकाल्नुहोस्।'],
+  ['Tip Calculator','टिप क्याल्कुलेटर'],['Calculate tip and split a bill.','टिप निकालेर बिल बाँड्नुहोस्।'],
+  ['Color Picker','रङ छनोट'],['Choose a color and copy its HEX code.','रङ छानेर HEX कोड कपी गर्नुहोस्।'],
+  ['AI Text Writer','AI लेखन सहायक'],['Prepare a writing prompt for an AI assistant.','AI सहायकका लागि प्रम्प्ट तयार गर्नुहोस्।'],
+  ['AI Translator','AI अनुवादक'],['Translate text between common languages.','प्रचलित भाषाहरूमा अनुवाद गर्नुहोस्।'],
+  ['AI Image Generator','AI फोटो जेनेरेटर'],['Open an external AI image creation service.','बाहिरी AI फोटो सेवा खोल्नुहोस्।'],
+  ['Open tool','टुल खोल्नुहोस्'],['← All tools','← सबै टुलहरू'],
+  ['Download QR (PNG)','QR डाउनलोड (PNG)'],['Download QR (JPG)','QR डाउनलोड (JPG)'],
+  ['Generate QR','QR बनाउनुहोस्'],['Prepare prompt','प्रम्प्ट बनाउनुहोस्'],['Copy prompt','प्रम्प्ट कपी गर्नुहोस्'],
+  ['Translate','अनुवाद गर्नुहोस्'],['Compress image','फोटो कम्प्रेस गर्नुहोस्'],['Format JSON','JSON मिलाउनुहोस्'],
+  ['Generate password','पासवर्ड बनाउनुहोस्'],['Copy','कपी गर्नुहोस्'],['Calculate','हिसाब गर्नुहोस्'],
+  ['Calculate age','उमेर निकाल्नुहोस्'],['Copy HEX','HEX कपी गर्नुहोस्'],
+  ['Smart Tools · Made for everyday use','Smart Tools · दैनिक प्रयोगका लागि'],
+  ['About Us','हाम्रो बारेमा'],['Privacy Policy','गोपनीयता नीति'],['Contact','सम्पर्क']
+];
+const npMap = new Map(npPairs), enMap = new Map(npPairs.map(([a,b]) => [b,a]));
+$('year').textContent = new Date().getFullYear();
+function applyLang() {
+  const t = nepali ? i18n.np : i18n.en;
+  $('headline').textContent = t.headline; $('subhead').textContent = t.subhead;
+  $('search').placeholder = t.search; $('langBtn').textContent = t.lang;
+  document.documentElement.lang = nepali ? 'ne' : 'en';
+  const activeMap = nepali ? npMap : enMap;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const raw = node.nodeValue, trimmed = raw.trim();
+    if (activeMap.has(trimmed)) node.nodeValue = raw.replace(trimmed, activeMap.get(trimmed));
+  }
+}
+$('langBtn').onclick = () => { nepali = !nepali; applyLang(); };
+function openTool(id) { location.hash = id; showPage(id); }
+function showPage(t) {
+  const id = typeof t === 'string' ? t : location.hash.slice(1);
+  const el = id ? $(id) : null;
+  const isTool = Boolean(el && el.classList.contains('panel'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', isTool && p === el));
+  document.body.classList.toggle('tool', isTool);
+  if (isTool) window.scrollTo(0, 0);
+}
+addEventListener('hashchange', showPage); addEventListener('DOMContentLoaded', showPage);
+$('search').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('#cards .card').forEach(c => {
+    const match = c.innerText.toLowerCase().includes(q) || (c.dataset.key || '').includes(q);
+    c.style.display = match ? '' : 'none';
+  });
+});
+async function makeQR(force = true) {
+  const value = $('qrText').value.trim(), result = $('qrResult');
+  if (!value) { qrCanvas = null; qrValue = ''; result.textContent = 'Please enter text or a URL.'; return; }
+  if (!force && qrCanvas && qrValue === value) return;
+  qrCanvas = null; qrValue = value; result.textContent = 'Creating QR code…';
+  try {
+    if (typeof QRCode === 'undefined') throw new Error('QR library did not load.');
+    result.innerHTML = '';
+    const holder = document.createElement('div');
+    holder.style.cssText = 'background:white;padding:12px;display:inline-block;border-radius:8px';
+    result.appendChild(holder);
+    new QRCode(holder, {text:value,width:260,height:260,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+    await new Promise(r => setTimeout(r, 150));
+    qrCanvas = holder.querySelector('canvas');
+    if (!qrCanvas) {
+      const img = holder.querySelector('img');
+      if (!img) throw new Error('QR image could not be created.');
+      const c = document.createElement('canvas'); c.width = 260; c.height = 260;
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; if (img.complete) res(); });
+      c.getContext('2d').drawImage(img, 0, 0, 260, 260); qrCanvas = c;
+    }
+  } catch (err) { result.textContent = 'QR बनाउन सकिएन: ' + err.message; }
+}
+async function downloadQR(ext) {
+  await makeQR(false); if (!qrCanvas) return;
+  const type = ext === 'png' ? 'image/png' : 'image/jpeg';
+  qrCanvas.toBlob(blob => {
+    if (!blob) { alert('Download तयार भएन।'); return; }
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'smart-tools-qr.' + ext; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }, type, 0.92);
+}
+function compressImage() {
+  const file = $('imgFile').files[0], result = $('imgResult');
+  if (!file) { result.textContent = 'Please choose an image.'; return; }
+  if (compressedImageUrl) { URL.revokeObjectURL(compressedImageUrl); compressedImageUrl = null; }
+  const image = new Image(), sourceUrl = URL.createObjectURL(file);
+  image.onload = () => {
+    const scale = Math.min(1, 2000 / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * scale)); canvas.height = Math.max(1, Math.round(image.height * scale));
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob(blob => {
+      URL.revokeObjectURL(sourceUrl);
+      if (!blob) { result.textContent = 'Image compress हुन सकेन।'; return; }
+      compressedImageUrl = URL.createObjectURL(blob);
+      result.textContent = `Original: ${(file.size/1024).toFixed(1)} KB · Compressed: ${(blob.size/1024).toFixed(1)} KB`;
+      const preview = document.createElement('img'); preview.src = compressedImageUrl; preview.alt = 'Compressed image preview';
+      preview.style.cssText = 'display:block;max-width:100%;height:auto;margin:12px 0;border-radius:8px';
+      const dl = document.createElement('button'); dl.className = 'primary'; dl.type = 'button'; dl.textContent = 'Download compressed image';
+      dl.onclick = () => { const a = document.createElement('a'); a.href = compressedImageUrl; a.download = 'compressed-' + file.name.replace(/\.[^.]+$/, '') + '.jpg'; document.body.appendChild(a); a.click(); a.remove(); };
+      result.append(preview, dl);
+    }, 'image/jpeg', Number($('quality').value));
+  };
+  image.onerror = () => { URL.revokeObjectURL(sourceUrl); result.textContent = 'यो image खोल्न सकिएन।'; };
+  image.src = sourceUrl;
+}
+$('wordText').addEventListener('input', e => { const s = e.target.value; $('wordResult').textContent = `Words: ${s.trim() ? s.trim().split(/\s+/).length : 0} · Characters: ${s.length}`; });
+function formatJSON() { try { $('jsonResult').textContent = JSON.stringify(JSON.parse($('jsonInput').value), null, 2); } catch (e) { $('jsonResult').textContent = 'Invalid JSON: ' + e.message; } }
+function makePassword() { const n = Math.max(6, Math.min(64, Number($('pwLength').value) || 16)); const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*_-+='; const arr = new Uint32Array(n); crypto.getRandomValues(arr); $('pwResult').textContent = Array.from(arr, x => chars[x % chars.length]).join(''); }
+function copyResult(id, btn) { const text = $(id).textContent; navigator.clipboard?.writeText(text).then(() => { if (!btn) return; const orig = btn.textContent; btn.textContent = '✓'; setTimeout(() => { btn.textContent = orig; }, 1200); }); }
+function caseConvert(kind) { const s = $('caseInput').value; let out = s; if (kind === 'upper') out = s.toUpperCase(); if (kind === 'lower') out = s.toLowerCase(); if (kind === 'title') out = s.toLowerCase().replace(/(^|\s)(\p{L})/gu, (_, a, c) => a + c.toUpperCase()); $('caseResult').textContent = out; }
+function urlConvert(kind) { const s = $('urlInput').value; try { $('urlResult').textContent = kind === 'encode' ? encodeURIComponent(s) : decodeURIComponent(s); } catch { $('urlResult').textContent = 'Could not decode this text.'; } }
+function b64Convert(kind) { const s = $('b64Input').value.trim(); try { if (kind === 'encode') { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); }); $('b64Result').textContent = btoa(bin); } else { const bin = atob(s); const bytes = Uint8Array.from(bin, c => c.charCodeAt(0)); $('b64Result').textContent = new TextDecoder().decode(bytes); } } catch { $('b64Result').textContent = 'Invalid Base64 input.'; } }
+function calcPercent() { const p = Number($('pct').value), n = Number($('pctNum').value); if (!Number.isFinite(p) || !Number.isFinite(n)) { $('pctResult').textContent = 'Please enter valid numbers.'; return; } $('pctResult').textContent = (p / 100 * n).toLocaleString(); }
+function calcAge() { const v = $('dob').value; if (!v) { $('ageResult').textContent = 'Please select your birth date.'; return; } const d = new Date(v + 'T00:00:00'), t = new Date(); let y = t.getFullYear() - d.getFullYear(), m = t.getMonth() - d.getMonth(); if (m < 0 || (m === 0 && t.getDate() < d.getDate())) y--; $('ageResult').textContent = y >= 0 ? y + ' years old' : 'Please enter a valid date.'; }
+function calcTip() { const b = Math.max(0, Number($('bill').value) || 0); const p = Math.max(0, Number($('tipPct').value) || 0); const n = Math.max(1, Number($('people').value) || 1); const tip = b * p / 100, total = b + tip; $('tipResult').textContent = `Tip: ${tip.toFixed(2)} · Total: ${total.toFixed(2)} · Each: ${(total / n).toFixed(2)}`; }
+function showColor() { $('colorResult').textContent = $('colorInput').value; }
+function prepareWriterPrompt() { const task = $('writerTask').value.trim(); $('writerResult').textContent = task ? 'Please create the following in clear, useful language. Ask for missing details rather than inventing facts:\n\n' + task : 'Please describe what you want written.'; }
+async function translateTextNow() { const s = $('translateText').value.trim(), lang = $('translateLang').value, r = $('translateResult'); if (!s) { r.textContent = 'Please enter text first.'; return; } r.textContent = 'Translating…'; try { const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(s)}&langpair=auto|${lang}`); if (!res.ok) throw new Error('Service unavailable'); const data = await res.json(); r.textContent = data.responseData?.translatedText || 'No translation returned.'; } catch { r.textContent = 'Translation service is not available right now. Please try again later.'; } }
+(() => {
+  const f = x => x.toLocaleString('en-IN', { maximumFractionDigits: 4 });
+  const m = x => x.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  function emi() { const P = +$('emiP').value, r = +$('emiI').value / 1200, n = +$('emiM').value; if (!(P > 0 && n > 0 && r >= 0)) { $('emiR').textContent = ''; return; } const e = r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; $('emiR').textContent = `EMI: ${m(e)} | Interest: ${m(e * n - P)} | Total: ${m(e * n)}`; }
+  function vat() { const a = +$('vatA').value; $('vatR').textContent = a > 0 ? `Add 13%: VAT ${m(a * 0.13)}, total ${m(a * 1.13)}\nIncluded 13%: price ${m(a / 1.13)}, VAT ${m(a - a / 1.13)}` : ''; }
+  function conv(i) { const s = $(i + 'F'), raw = $(i + 'V').value, v = +raw; if (raw === '' || !Number.isFinite(v)) { $(i + 'R').textContent = ''; return; } $(i + 'R').textContent = [...s.options].filter(o => o !== s.selectedOptions[0]).map(o => `${o.text}: ${f(v * Number(s.value) / Number(o.value))}`).join('\n'); }
+  ['emiP', 'emiI', 'emiM'].forEach(i => $(i).addEventListener('input', emi));
+  $('vatA').addEventListener('input', vat);
+  ['land', 'gold', 'len', 'wt'].forEach(i => [i + 'V', i + 'F'].forEach(x => $(x).addEventListener('input', () => conv(i))));
+})();
+</script>
+</body>
+</html>

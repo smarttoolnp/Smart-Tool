@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smarttoolnp.github.io/Smart-Tool/sitemap.xml
